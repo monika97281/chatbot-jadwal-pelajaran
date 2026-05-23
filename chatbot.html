@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Pelajaran Pintar</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:700px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.box{
+    background:#334155;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:16px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:15px;
+    background:#0f172a;
+    padding:15px;
+    border-radius:10px;
+    line-height:1.8;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📚 Jadwal Pelajaran Pintar</h1>
+
+<!-- PILIH HARI -->
+<div class="box">
+
+<h2>Pilih Hari</h2>
+
+<select id="hari">
+<option value="">-- Pilih Hari --</option>
+<option value="senin">Senin</option>
+<option value="selasa">Selasa</option>
+<option value="rabu">Rabu</option>
+<option value="kamis">Kamis</option>
+<option value="jumat">Jumat</option>
+</select>
+
+<button onclick="cekHari()">Lihat Pelajaran</button>
+
+<div class="result" id="hasilHari"></div>
+
+</div>
+
+<!-- PILIH PELAJARAN -->
+<div class="box">
+
+<h2>Cari Hari Pelajaran</h2>
+
+<select id="pelajaran">
+<option value="">-- Pilih Pelajaran --</option>
+<option value="matematika">Matematika</option>
+<option value="biologi">Biologi</option>
+<option value="bahasa indonesia">Bahasa Indonesia</option>
+<option value="bahasa inggris">Bahasa Inggris</option>
+<option value="ipa">IPA</option>
+<option value="ips">IPS</option>
+<option value="agama">Agama</option>
+<option value="tik">TIK</option>
+<option value="olahraga">Olahraga</option>
+<option value="prakarya">Prakarya</option>
+</select>
+
+<button onclick="cekPelajaran()">Cari Hari</button>
+
+<div class="result" id="hasilPelajaran"></div>
+
+</div>
+
+</div>
+
+<script>
+
+// DATABASE JADWAL
+
+const jadwal = {
+
+    senin: ["Matematika", "Bahasa Indonesia", "IPA"],
+
+    selasa: ["IPS", "Bahasa Inggris", "Olahraga"],
+
+    rabu: ["Biologi", "PKN", "Matematika"],
+
+    kamis: ["IPA", "Bahasa Inggris", "TIK"],
+
+    jumat: ["Agama", "Prakarya", "Biologi"]
+
+};
+
+// CEK HARI
+
+function cekHari(){
+
+    let hari = document.getElementById("hari").value;
+
+    let hasil = document.getElementById("hasilHari");
+
+    if(hari === ""){
+        hasil.innerHTML = "Pilih hari dulu 😅";
+        return;
+    }
+
+    let pelajaran = jadwal[hari];
+
+    hasil.innerHTML = `
+    📅 <b>${hari.toUpperCase()}</b><br><br>
+
+    1. ${pelajaran[0]}<br>
+    2. ${pelajaran[1]}<br>
+    3. ${pelajaran[2]}
+    `;
+
+}
+
+// CEK PELAJARAN
+
+function cekPelajaran(){
+
+    let pelajaran = document.getElementById("pelajaran").value;
+
+    let hasil = document.getElementById("hasilPelajaran");
+
+    if(pelajaran === ""){
+        hasil.innerHTML = "Pilih pelajaran dulu 😅";
+        return;
+    }
+
+    let ditemukan = [];
+
+    for(let hari in jadwal){
+
+        if(jadwal[hari].some(p => p.toLowerCase() === pelajaran)){
+
+            ditemukan.push(hari);
+
+        }
+
+    }
+
+    if(ditemukan.length > 0){
+
+        hasil.innerHTML = `
+        📚 Pelajaran <b>${pelajaran}</b> ada di hari:<br><br>
+
+        ${ditemukan.join("<br>")}
+        `;
+
+    } else {
+
+        hasil.innerHTML = "Pelajaran tidak ditemukan 😅";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
